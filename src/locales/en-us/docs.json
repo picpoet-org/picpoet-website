@@ -111,7 +111,9 @@
       "t107": "Whether self-deployed visual models continue to call upstream depends on the deployment method. Android update checks, model detection, login, balance checks, and purchases may also connect to the network. Local history does not mean the application is completely offline.",
       "t108": "Confirm once more before sharing",
       "t109": "Share images include the photo by default when available. To leave it out, turn off “Include photo” and check the preview. Even without the picture, the PNG uses the original filename if available and embeds the capture time, or the original file’s modification time. Browsers cannot set the modification time your system shows for a downloaded file.",
-      "t111": "Table of contents"
+      "t111": "Table of contents",
+      "t112": "Abstract diagram: a photo whose information appears as rows in a desktop Details window",
+      "t113": "After saving with the App, the title, subject, subtitle, comments and tags are written into the photo file. See them in Properties → Details on Windows or Get Info on macOS. The diagram is an abstract sketch."
     }
   }
 }

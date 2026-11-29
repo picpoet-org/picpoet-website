@@ -250,6 +250,16 @@ const {
           <aside v-if="resultInfo" id="app-metadata-tip" class="notice" aria-labelledby="app-metadata-title">
             <h3 id="app-metadata-title">{{ t('appMetadata.title') }}</h3>
             <p>{{ t('appMetadata.description') }}</p>
+            <figure class="details-hint">
+              <img
+                :src="asset('assets/images/metadata_details_hint.webp')"
+                width="1200"
+                height="800"
+                loading="lazy"
+                :alt="t('appMetadata.imageAlt')"
+              />
+              <figcaption>{{ t('appMetadata.imageCaption') }}</figcaption>
+            </figure>
             <div class="actions">
               <a class="button secondary" :href="href('downloads.html')">{{ t('appMetadata.download') }}</a>
               <a class="text-link" :href="href('docs.html#app-save')">{{ t('appMetadata.learnMore') }}</a>

@@ -87,6 +87,9 @@ figcaption { border-top: 1px solid var(--pp-color-line); padding-top: 14px; colo
 .notice { padding: 22px 24px; border-inline-start: 3px solid var(--pp-color-accent-dark); background: var(--pp-color-panel); border-radius: 0 var(--pp-radius-2) var(--pp-radius-2) 0; margin-block: 24px; }
 .notice h3, .info-card h3 { margin-top: 0; }
 .notice > :last-child, .info-card > :last-child { margin-bottom: 0; }
+.details-hint { margin: 24px 0 0; }
+.details-hint img { display: block; inline-size: 100%; max-inline-size: 36rem; block-size: auto; border: 1px solid var(--pp-color-line); border-radius: var(--pp-radius-2); }
+.details-hint figcaption { margin-top: 12px; color: var(--text-secondary); font-size: 0.9375rem; }
 .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-block: 24px; }
 .info-card { border: 1px solid var(--pp-color-line); border-radius: var(--pp-radius-3); padding: 24px; }
 .definition-list { margin: 24px 0; }

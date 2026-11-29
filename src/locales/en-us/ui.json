@@ -99,7 +99,9 @@
     "title": "Save Poems and Tags with Your Photos",
     "description": "Use the {brand} App to write poems and tags into image metadata for easy photo organization and storage. The web version provides poem previews and sharing image downloads without writing these contents to the original image.",
     "download": "Download {brand}",
-    "learnMore": "Learn about App Metadata Saving"
+    "learnMore": "Learn about App Metadata Saving",
+    "imageAlt": "Abstract diagram: a photo whose information appears as rows in a desktop Details window",
+    "imageCaption": "After saving with the App, the title, subject, subtitle, comments and tags are written into the photo file. See them in Properties → Details on Windows or Get Info on macOS. The diagram is an abstract sketch."
   },
   "http": {
     "generic": "Request not completed yet, please try again later.",

@@ -1,6 +1,6 @@
 <script setup>
 import { useSite } from '../i18n/context.mjs';
-const { t, href } = useSite();
+const { t, href, asset } = useSite();
 </script>
 <template>
   <main id="main" class="shell" tabindex="-1">
@@ -17,7 +17,7 @@ const { t, href } = useSite();
           <a :href="href('#website-works')">{{ t('content.docs.t007') }}</a>
           <a :href="href('#website-account')">{{ t('content.docs.t008') }}</a>
           <a :href="href('#website-share')">{{ t('content.docs.t009') }}</a>
-          <a :href="href('#app')">{{ t('content.docs.t010') }}</a>
+          <a :href="href('#client-app')">{{ t('content.docs.t010') }}</a>
           <a :href="href('#config')">{{ t('content.docs.t011') }}</a>
           <a :href="href('#app-create')">{{ t('content.docs.t012') }}</a>
           <a :href="href('#app-save')">{{ t('content.docs.t013') }}</a>
@@ -92,7 +92,7 @@ const { t, href } = useSite();
           <h2>{{ t('content.docs.t050') }}</h2>
           <p>{{ t('content.docs.t051') }}</p>
         </section>
-        <section id="app">
+        <section id="client-app">
           <p class="eyebrow">{{ t('content.docs.t052') }}</p>
           <h2>{{ t('content.docs.t053') }}</h2>
           <p>{{ t('content.docs.t054') }}</p>
@@ -161,6 +161,16 @@ const { t, href } = useSite();
             </article>
           </div>
           <p>{{ t('content.docs.t084') }}</p>
+          <figure class="details-hint">
+            <img
+              :src="asset('assets/images/metadata_details_hint.webp')"
+              width="1200"
+              height="800"
+              loading="lazy"
+              :alt="t('content.docs.t112')"
+            />
+            <figcaption>{{ t('content.docs.t113') }}</figcaption>
+          </figure>
         </section>
         <section id="app-history">
           <h2>{{ t('content.docs.t085') }}</h2>
