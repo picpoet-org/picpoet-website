@@ -173,7 +173,7 @@ const {
               <p v-if="!invitations.length">{{ t('referral.empty') }}</p>
               <ul v-else>
                 <li v-for="record in invitations" :key="record.id">
-                  {{ record.inviteeEmail || t('referral.phoneUser') }}
+                  {{ record.inviteeMaskedPhone || record.inviteeEmail || t('referral.phoneUser') }}
                 </li>
               </ul>
             </template>

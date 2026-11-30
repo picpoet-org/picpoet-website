@@ -138,7 +138,7 @@ https://picpoet.jqknono.com/{user.id}/invite_code={invitationCode}
 
 购买促销与周期赠送分别配置在 `user-dashboard/apps/api/config/picpoet-policy.json`；可用 `PICPOET_POLICY_FILE` 指定文件，相对路径按 Dashboard 进程工作目录解析。修改并重启 Dashboard 后，官网重新获取套餐和余额即可，无需重发网页。例如 7.25 元、基础 5 次、4 倍的套餐显示实际到账 20 次；1 倍时服务端省略 `baseCredits`，卡片只列正常次数与价格。邀请奖励不随此配置调整。
 
-累计获赠下方提供默认收起的“已邀请用户”。每次展开时，网站通过需登录的 `GET /web-api/invitations` 读取 Dashboard 的 `GET /api/v1/invitations`，复用 JWT 续期和服务端用户身份校验，不接受浏览器指定邀请人；仅返回记录 ID 与完整邮箱，不返回用户名或手机号。无邮箱记录显示“手机号用户”，加载失败可重试，成功空列表与接口失败分别提示；退出或切换账户清除列表。记录沿用 Dashboard 成功邀请的统计口径，不能将列表人数乘以当前奖励额度替代累计实际获赠。此功能需更新并重启网站 BFF，无需数据库迁移。奖励迁移及规则说明见 [Dashboard 邀请奖励说明](../../user-dashboard/docs/picpoet-referral-registration-rewards.md)。
+累计获赠下方提供默认收起的“已邀请用户”。每次展开时，网站通过需登录的 `GET /web-api/invitations` 读取 Dashboard 的 `GET /api/v1/invitations`，复用 JWT 续期和服务端用户身份校验，不接受浏览器指定邀请人；手机号账号显示前三位和后四位（如 `138****5678`），即使绑定了找回邮箱也优先显示脱敏号码；邮箱账号仍显示完整邮箱。Dashboard 在返回邀请记录前隐藏号码中间四位，BFF 不转发原始号码、手机号账号的找回邮箱或用户名。没有可用标识的记录仍显示“手机号用户”，加载失败可重试，成功空列表与接口失败分别提示；退出或切换账户清除列表。记录沿用 Dashboard 成功邀请的统计口径，不能将列表人数乘以当前奖励额度替代累计实际获赠。上线时依次更新 Dashboard API、网站 BFF 和网站前端，无需数据库迁移。奖励迁移及规则说明见 [Dashboard 邀请奖励说明](../../user-dashboard/docs/picpoet-referral-registration-rewards.md)。
 
 **交付边界：** Dashboard 需升级并应用 `000013`，网站 BFF 需重启加载邀请路由。纯静态 ESA 部署不处理动态邀请路径，正式域名需将邀请深路径和 `/web-api/*` 路由到 Go BFF；只上传 `public/` 不能完成注册获赠。以上为代码与隔离测试能力，未自动修改线上或联调数据库。
 
