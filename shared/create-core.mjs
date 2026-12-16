@@ -142,13 +142,28 @@ export function createScope() {
     reset() { controller.abort(); controller = new AbortController(); epoch++; },
   };
 }
-export function createAPI({ fetchImpl = globalThis.fetch, timeoutMs = 35_000 } = {}) {
+// 只自动重试首屏读取。支付、创作和登录等写操作仍由调用者决定是否重试。
+const quickReads = new Set(['/session', '/plans', '/balance', '/preferences', '/orders', '/invitations']);
+export function createAPI({ fetchImpl = globalThis.fetch, timeoutMs } = {}) {
   return async function request(path, { body, signal, method = body === undefined ? 'GET' : 'POST' } = {}) {
+    const quick = method === 'GET' && body === undefined && quickReads.has(path);
+    const limit = timeoutMs ?? (quick ? 6_000 : 35_000);
+    try {
+      return await send(path, body, method, signal, limit);
+    } catch (error) {
+      if (signal?.aborted) throw staleError();
+      const transient = error instanceof TypeError || [502, 503, 504].includes(error?.status);
+      if (!quick || timeoutMs !== undefined || !transient) throw error;
+      await wait(200 + Math.random() * 200, signal);
+      return send(path, body, method, signal, limit);
+    }
+  };
+  async function send(path, body, method, signal, limit) {
     const controller = new AbortController();
     const abort = () => controller.abort();
     if (signal?.aborted) throw staleError();
     signal?.addEventListener('abort', abort, { once: true });
-    const timer = setTimeout(abort, timeoutMs);
+    const timer = setTimeout(abort, limit);
     try {
       const multipart = body instanceof FormData;
       const response = await fetchImpl(apiURL(path), {
@@ -166,7 +181,7 @@ export function createAPI({ fetchImpl = globalThis.fetch, timeoutMs = 35_000 } =
       if (controller.signal.aborted) throw new ApiError(504);
       throw error;
     } finally { clearTimeout(timer); signal?.removeEventListener('abort', abort); }
-  };
+  }
 }
 // 仅读取稳定错误码，界面文案由前端按码与状态本地化，不展示服务端原文。
 async function errorCode(response) {
@@ -178,10 +193,10 @@ async function errorCode(response) {
 }
 export function wait(ms, signal) {
   return new Promise((resolve, reject) => {
-    if (signal.aborted) { reject(staleError()); return; }
+    if (signal?.aborted) { reject(staleError()); return; }
     const abort = () => { clearTimeout(timer); reject(staleError()); };
-    const timer = setTimeout(() => { signal.removeEventListener('abort', abort); resolve(); }, ms);
-    signal.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(() => { signal?.removeEventListener('abort', abort); resolve(); }, ms);
+    signal?.addEventListener('abort', abort, { once: true });
   });
 }
 export async function pollGeneration({ read, signal, onStatus = () => {}, delay = wait, limit = POLL_LIMIT }) {

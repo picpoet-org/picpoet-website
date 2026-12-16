@@ -2,7 +2,7 @@ import deployment from '../deployment.json' with { type: 'json' };
 import { publicHttpsUrl } from '../shared/releases.mjs';
 export { deployment };
 export { validatePublishedManifest, androidVersionCode } from '../shared/releases.mjs';
-for (const field of ['websiteUrl', 'compatibilityWebsiteUrl', 'dashboardWebUrl', 'manifestUrl', 'downloadBaseUrl', 'fallbackManifestUrl']) {
+for (const field of ['websiteUrl', 'apiOrigin', 'compatibilityWebsiteUrl', 'dashboardWebUrl', 'manifestUrl', 'downloadBaseUrl', 'fallbackManifestUrl']) {
   const value = deployment[field];
   if (!publicHttpsUrl(value) || new URL(value).search || new URL(value).hash) {
     throw new Error(`部署配置 ${field} 使用无凭据、查询参数或片段的 HTTPS 地址。`);

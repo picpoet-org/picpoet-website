@@ -1,28 +1,28 @@
 import { nextTick } from 'vue';
 import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router';
-import { parseLocation, pagePath, locales } from './i18n/context.mjs';
+import { parseLocation, pagePath, locales, pages, localePattern, sitePath } from './i18n/context.mjs';
 
 export function internalDestination(value, current) {
   const url = new URL(value, current);
   const base = new URL(current);
   if (url.origin !== base.origin || !/^https?:$/.test(url.protocol)) return null;
-  if (
-    !/^(?:\/pages)?(?:\/(?:zh-cn|zh-hk|zh-tw|en-us|ko-kr|ja-jp))?\/(?:index|docs|pricing|downloads|create|works|account|login)?(?:\.html)?$/.test(
-      url.pathname,
-    )
-  )
-    return null;
+  if (!sitePath.test(url.pathname)) return null;
   const target = parseLocation(url.pathname);
   const source = parseLocation(base.pathname);
   if (target.locale !== source.locale || target.compatibility !== source.compatibility) return null;
   return url.pathname + url.search + url.hash;
 }
 
-export async function createNavigation(options) {
+export async function createNavigation(options, loadPage) {
   const browser = typeof window !== 'undefined';
+  const prefix = `/:compatibility(pages)?/:locale(${localePattern})?/`;
   const router = createRouter({
     history: browser ? createWebHistory() : createMemoryHistory(),
-    routes: [{ path: '/:pathMatch(.*)*', component: { render: () => null } }],
+    routes: pages.map((page) => ({
+      path: `${prefix}${page}.html`,
+      alias: page === 'index' ? [prefix, prefix + page] : prefix + page,
+      component: () => loadPage(page),
+    })),
     scrollBehavior: async (to, from, saved) => {
       await nextTick();
       if (saved) return saved;
@@ -69,7 +69,7 @@ export function startNavigation(router, site) {
     const url = new URL(link.href);
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
     event.preventDefault();
-    void router.push(target);
+    void site.navigate(target);
   }
   const stop = router.afterEach(async (to, from, failure) => {
     if (failure) return;

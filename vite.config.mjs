@@ -5,7 +5,7 @@ import { access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const apiTarget = process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:18081';
-import { parseLocation } from './src/i18n/context.mjs';
+import { parseLocation, sitePath } from './src/i18n/context.mjs';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -51,19 +51,14 @@ export default defineConfig({
         });
         server.middlewares.use(async (request, response, next) => {
           const pathname = new URL(request.url, 'http://localhost').pathname;
-          if (
-            !/^(?:\/pages)?(?:\/(?:zh-cn|zh-hk|zh-tw|en-us|ko-kr|ja-jp))?\/(?:index|docs|pricing|downloads|create|works|account|login)?(?:\.html)?$/.test(
-              pathname,
-            )
-          )
-            return next();
+          if (!sitePath.test(pathname)) return next();
           try {
             const options = parseLocation(pathname);
             const { render } = await server.ssrLoadModule('/src/entry-server.mjs');
             const result = await render(options);
             const escape = (value) =>
               value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-            const html = `<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(result.title)}</title><meta name="description" content="${escape(result.description)}"><link rel="icon" href="/assets/picpoet-mark.svg" type="image/svg+xml"><script type="module" src="/src/entry-client.mjs"></script></head><body class="${['create', 'account', 'works', 'login'].includes(options.page) ? 'create-page ' + options.page + '-page' : ''}"><div id="app">${result.html}</div></body></html>`;
+            const html = `<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(result.title)}</title><meta name="description" content="${escape(result.description)}"><link rel="icon" href="/assets/picpoet-mark.svg" type="image/svg+xml"><script type="module" src="/src/session-start.mjs"></script><script type="module" src="/src/entry-client.mjs"></script></head><body class="${['create', 'account', 'works', 'login'].includes(options.page) ? 'create-page ' + options.page + '-page' : ''}"><div id="app">${result.html}</div></body></html>`;
             response.setHeader('Content-Type', 'text/html; charset=utf-8');
             response.end(await server.transformIndexHtml(pathname, html));
           } catch (error) {
@@ -74,13 +69,24 @@ export default defineConfig({
     },
   ],
   publicDir: false,
-  define: { __INTLIFY_JIT_COMPILATION__: true },
+  // 动态导入及其 CSS 相对当前入口解析，兼容 /pages/ 下的镜像产物。
+  base: './',
+  define: {
+    __INTLIFY_JIT_COMPILATION__: true,
+    __VUE_I18N_LEGACY_API__: false,
+    __VUE_I18N_FULL_INSTALL__: false,
+  },
   build: {
     outDir: 'public',
     emptyOutDir: false,
     assetsDir: 'app',
     manifest: true,
-    rollupOptions: { input: fileURLToPath(new URL('src/entry-client.mjs', import.meta.url)) },
+    rollupOptions: {
+      input: {
+        'session-start': path.join(root, 'src/session-start.mjs'),
+        'entry-client': path.join(root, 'src/entry-client.mjs'),
+      },
+    },
   },
   server: {
     host: '127.0.0.1',

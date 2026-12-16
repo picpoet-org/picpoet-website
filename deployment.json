@@ -1,5 +1,6 @@
 {
   "websiteUrl": "https://picpoet.jqknono.com",
+  "apiOrigin": "https://picpoet-api.jqknono.com",
   "compatibilityWebsiteUrl": "https://jqknono.com",
   "dashboardWebUrl": "https://dash.jqknono.com",
   "manifestUrl": "https://downloads.nullprivate.com/picpoet/release/stable.json",

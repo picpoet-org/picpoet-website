@@ -9,6 +9,7 @@ import {
   accountLabel,
 } from '../../shared/account-identity.mjs';
 import { startSessionVisits } from '../session-visits.mjs';
+import { discardInitialSession, readSession } from '../initial-session.mjs';
 
 const sessionKey = Symbol('session');
 
@@ -90,6 +91,7 @@ export function provideSession() {
   };
   const failure = (key) => Object.assign(new Error(t(key)), { localized: true });
   function reset() {
+    discardInitialSession();
     sessionRequest = null;
     retrySession.value = false;
     scope.reset();
@@ -178,7 +180,8 @@ export function provideSession() {
     retrySession.value = false;
     const success = await action('session', status, async (ticket) => {
       const revision = profileRevision;
-      const data = await request(ticket, '/session');
+      const data = await readSession(api, ticket.signal);
+      scope.assert(ticket);
       // 同账号绑定成功时，忽略更早启动的会话读取返回的旧资料。
       if (revision !== profileRevision && data.authenticated && data.user?.id === user.value?.id) return;
       if (data.authenticated) {

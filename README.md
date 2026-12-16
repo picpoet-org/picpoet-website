@@ -25,13 +25,15 @@ npm run dev
 
 打开 <http://127.0.0.1:8080>。Vite 实时预渲染 Vue 组件并提供热更新；官方联调入口 <http://127.0.0.1:18090> 同样使用 Vite，改源码即可看到更新。`/web-api` 与邀请深路径仅转发到 `VITE_API_PROXY_TARGET`（默认 `http://127.0.0.1:18081`）的 Go 服务，保留浏览器 Host/Origin。后端应允许当前开发页面来源。仅查看公开内容时无需启动业务后端。`npm run build` / `public:sync` 生成 `public/`，`npm start` 使用 Python 3 静态预览该产物，不提供业务代理。
 
+页面通过 `preconnect` 提前连接 API。可见页面的 `src/session-start.mjs` 与 Vue 入口并行加载，首次会话查询由 `src/initial-session.mjs` 发起，挂载后只接管一次；退出、换号、离页时取消，超过 15 秒不再复用。仅会话、套餐、余额、偏好、订单列表和邀请列表 GET 在网络故障、超时或 502/503/504 时自动重试一次（每次 6 秒，间隔随机 200～400 毫秒）。其他请求默认 35 秒，不自动重放登录、创作、支付等写操作。
+
 登录状态检查超时时，页面提示「登录状态检查超时，请重试连接。」；点击「重试连接」重新查询当前会话。创作次数查询超时使用独立提示。
 
 次数由共享会话逻辑自动维护：进入已登录页面、回到前台或网络恢复时查询，购买到账及创作完成后更新；不定时轮询次数，个人中心不提供手动刷新按钮。暂时查询失败时保留上次次数并显示错误，下一次上述事件触发后恢复；其他设备的变化在回到页面时同步。
 
 ## Vue 与多语言结构
 
-- `src/views/`：首页、说明、定价、下载、创作、作品、账户、登录八个页面。
+- `src/views/`：首页、说明、定价、下载、创作、作品、账户、登录八个页面。Vue Router 按页异步加载，页面和当前语言的必需字典并行获取。新增页面依赖时同步维护 `src/i18n/context.mjs` 中的 `pageModules`，静态 HTML 从 Vite 清单预加载同一组模块与样式。
 - `src/components/`：共用页头、页脚、响应式菜单、会话提示、二维码、订单和发布信息。
 - `src/composables/`：会话取消与账户世代、图片与生成任务、历史图片和对话框、订单幂等与限次轮询、发布清单。
 - `src/locales/zh-cn/`：简体中文文案源；内容、SEO、错误和业务提示均按键读取。其他字典由 agent 结合界面与业务语境直接维护。
@@ -255,6 +257,15 @@ npm run public:sync
 统一品牌资产位于 `assets/`，包含网页 SVG 图标、Wordmark、PNG 和 Windows ICO。页面使用 `picpoet-mark.svg` 作为 favicon 和导航图标。
 
 ## ESA Pages
+
+官网已发布的哈希 JS/CSS 使用 ESA 独立响应头规则 `Cache-Control: public, max-age=31536000, immutable`。当前套餐不支持正则匹配；每次发布或回滚后，使用**对应上线产物**运行下列命令，将输出分别作为两个规则的表达式，避免误缓存 HTML、API 和未发布的分块。切勿覆盖已有安全头规则。
+
+| 规则名 | 生成匹配表达式 |
+| --- | --- |
+| `picpoet-hashed-assets` | `node scripts/asset-cache-rule.mjs /app/` |
+| `picpoet-pages-hashed-assets` | `node scripts/asset-cache-rule.mjs /pages/app/` |
+
+验证两个目录下的 JS/CSS 缓存头，并复查 HTML 无 `immutable`、API 保持 `no-store`。规则快照位于相邻 `ecs-manager` 的 `k3s/resources/jqknono.com/picpoet-pages.json`。
 
 官网 `picpoet.jqknono.com` **直接绑定 ESA Pages**，静态前端由 Pages 项目 `picpoet-website` 提供。全部后端能力归属 `picpoet-server`：
 

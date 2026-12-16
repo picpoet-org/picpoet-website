@@ -3,13 +3,13 @@ import { computed, inject } from 'vue';
 import { useSite } from '../i18n/context.mjs';
 import { downloadsKey } from '../composables/useDownloads.mjs';
 import { releaseCopy } from '../../shared/releases.mjs';
-import sourceMetadata from '../locales/zh-cn/metadata.json';
+import { release as sourceRelease } from '../locales/zh-cn/metadata.json?source-release';
 const props = defineProps({ platformId: String });
 const { t, language, messages } = useSite();
 const { platforms, failed } = inject(downloadsKey);
 const platform = computed(() => platforms.value.find((item) => item.id === props.platformId));
 const copy = computed(() =>
-  releaseCopy(platform.value, sourceMetadata.release[props.platformId], messages.release[props.platformId]),
+  releaseCopy(platform.value, sourceRelease[props.platformId], messages.release[props.platformId]),
 );
 const size = (value) =>
   `${new Intl.NumberFormat(language.tag, { maximumFractionDigits: 1 }).format(value / 1024 / 1024)} MiB`;

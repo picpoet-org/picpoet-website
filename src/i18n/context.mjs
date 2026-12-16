@@ -10,6 +10,20 @@ export const locales = Object.freeze([
   { id: 'ja-jp', tag: 'ja-JP', label: '日本語' },
 ]);
 export const pages = ['index', 'docs', 'pricing', 'downloads', 'create', 'works', 'account', 'login'];
+export const localePattern = locales.map(({ id }) => id).join('|');
+export const sitePath = new RegExp(
+  `^(?:/pages)?(?:/(?:${localePattern}))?/(?:(?:${pages.join('|')})(?:\\.html)?)?$`,
+);
+
+// 路由加载和静态 HTML 预加载共用同一组 Vite 模块标识。
+export function pageModules(page, locale) {
+  const view = `${page[0].toUpperCase()}${page.slice(1)}View.vue`;
+  const dictionaries = ['ui', 'metadata'];
+  if (['index', 'docs', 'pricing', 'downloads'].includes(page)) dictionaries.push(page);
+  if (page === 'docs') dictionaries.push('downloads');
+  if (['create', 'works', 'account'].includes(page)) dictionaries.push('preferences');
+  return [`src/views/${view}`, ...dictionaries.map((name) => `src/locales/${locale}/${name}.json`)];
+}
 const key = Symbol('site-context');
 export function parseLocation(pathname) {
   const parts = pathname.split('/').filter(Boolean);
