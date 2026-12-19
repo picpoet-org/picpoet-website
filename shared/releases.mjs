@@ -109,9 +109,11 @@ export async function loadManifest(url, { fetchImpl = fetch, signal } = {}) {
   return validatePublishedManifest(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
 }
 // 总预算 12 秒；主域名最多占一半，超时或契约无效后仍有机会从备用域名读取。
-export async function loadDownloadPlatforms({ fetchImpl = fetch, signal, timeoutMs = 12000 } = {}) {
+export async function loadDownloadPlatforms({ locale, fetchImpl = fetch, signal, timeoutMs = 12000 } = {}) {
+  // 简体中文优先使用 OSS，其他语言优先使用 R2。清单和安装包共用同一来源。
+  const sources = locale === 'zh-cn' ? [...manifestUrls].reverse() : manifestUrls;
   const deadline = Date.now() + timeoutMs;
-  for (const [index, url] of manifestUrls.entries()) {
+  for (const [index, url] of sources.entries()) {
     signal?.throwIfAborted();
     const attempt = new AbortController();
     const abort = () => attempt.abort();
@@ -120,13 +122,13 @@ export async function loadDownloadPlatforms({ fetchImpl = fetch, signal, timeout
     try {
       const { platforms } = await loadManifest(url, { fetchImpl, signal: attempt.signal });
       const origin = new URL(url).origin;
-      const alternate = new URL(manifestUrls[1 - index]).origin;
+      const alternate = new URL(sources[1 - index]).origin;
       return platforms.map((platform) => ({ ...platform, artifacts: platform.artifacts.map((artifact) => {
         const { pathname } = new URL(artifact.url);
         return { ...artifact, url: origin + pathname, alternateUrl: alternate + pathname };
       }) }));
     } catch (error) {
-      if (signal?.aborted || index === manifestUrls.length - 1) throw error;
+      if (signal?.aborted || index === sources.length - 1) throw error;
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener('abort', abort);

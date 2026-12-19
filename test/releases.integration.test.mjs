@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { detectPlatform, formatSize, loadManifest, releaseCopy, validateManifest } from '../shared/releases.mjs';
+import { detectPlatform, formatSize, loadDownloadPlatforms, loadManifest, releaseCopy, validateManifest } from '../shared/releases.mjs';
 import { androidVersionCode, deployment, validatePublishedManifest } from '../scripts/deployment-config.mjs';
 import { loadPublishedManifest } from '../scripts/check-live-release.mjs';
+import { locales } from '../src/i18n/context.mjs';
 
 const base = JSON.parse(await readFile(new URL('./fixtures/release-snapshot.json', import.meta.url), 'utf8'));
 
@@ -66,6 +67,26 @@ test('发布清单经 HTTP 读取后提供六个平台的版本和直链', async
   for (const platform of result.platforms) {
     assert.equal(new URL(platform.artifacts[0].url).protocol, 'https:');
     assert.equal(formatSize(platform.artifacts[0].sizeBytes), '10 MiB');
+  }
+});
+
+test('六种网页语言按站点语言读取更新清单并生成双源安装包链接', async () => {
+  const manifest = publishedManifest();
+  for (const { id: locale } of locales) {
+    const [primary, secondary] = locale === 'zh-cn'
+      ? [deployment.fallbackManifestUrl, deployment.manifestUrl]
+      : [deployment.manifestUrl, deployment.fallbackManifestUrl];
+    const requests = [];
+    const platforms = await loadDownloadPlatforms({ locale, fetchImpl: async (url) => {
+      requests.push(url);
+      return Response.json(manifest);
+    } });
+    assert.deepEqual(requests, [primary]);
+    for (const [index, platform] of platforms.entries()) {
+      const { pathname } = new URL(manifest.platforms[index].artifacts[0].url);
+      assert.equal(platform.artifacts[0].url, new URL(primary).origin + pathname);
+      assert.equal(platform.artifacts[0].alternateUrl, new URL(secondary).origin + pathname);
+    }
   }
 });
 

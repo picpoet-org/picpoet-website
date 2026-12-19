@@ -17,7 +17,7 @@ try {
         assert.deepEqual(remote, manifest, `主备下载域名须提供同一发布清单：${url}`);
       }
     }
-    console.log('主备 R2 清单一致：无 Cookie、无重定向，官网与历史父域均可跨域读取。');
+    console.log('OSS 与 R2 清单一致，官网与历史父域均可匿名跨域直读。');
   }
   const count = manifest.platforms.reduce((total, platform) => total + platform.artifacts.length, 0);
   console.log(`发布清单校验通过：${manifest.platforms.length} 个平台，${count} 个安装包。`);

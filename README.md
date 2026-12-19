@@ -9,10 +9,10 @@ Vue 3 + Vite 纯前端网站，维护产品说明、下载与在线创作界面�
 | 用途 | 地址 |
 | --- | --- |
 | 官网 | `https://picpoet.jqknono.com` |
-| 官网及新版 Android 主清单 | `https://downloads.nullprivate.com/picpoet/release/stable.json` |
-| 备用清单（同一 R2 桶） | `https://downloads.jqknono.com/picpoet/release/stable.json` |
+| 非简体中文网页及 Android 首选清单 | `https://downloads.nullprivate.com/picpoet/release/stable.json` |
+| 简体中文网页首选清单（阿里云 OSS） | `https://downloads.jqknono.com/picpoet/release/stable.json` |
 
-PicPoet 的安装包与正式发布 JSON 由客户端标签流水线写入 R2 的 `picpoet/release/`。客户端版本、更新说明、文件大小和 SHA-256 以 [R2 稳定清单](https://downloads.nullprivate.com/picpoet/release/stable.json) 为准；安装包路径为 `<CDN 根路径>/<平台>/<版本>/<文件名>`。网站无需随客户端发版修改或重新部署。调整公开地址时，同步客户端配置 `../picpoet-app/android/packaging/release-config.json` 及 ESA `connect-src`、R2 CORS。
+PicPoet 的安装包与正式发布 JSON 由客户端标签流水线同步到 R2 和杭州 OSS（`jqknono-downloads`）的 `picpoet/release/`。客户端版本、更新说明、文件大小和 SHA-256 以 [R2 稳定清单](https://downloads.nullprivate.com/picpoet/release/stable.json) 为准；安装包路径为 `<CDN 根路径>/<平台>/<版本>/<文件名>`。网站无需随客户端发版修改或重新部署。调整公开地址时，同步客户端配置 `../picpoet-app/android/packaging/release-config.json` 及 ESA `connect-src`、R2 和 OSS CORS。
 
 ## 本地预览
 
@@ -213,7 +213,7 @@ npm run format:check
 
 ## 统一发布清单
 
-官网和历史 `/pages/` 下载页共用运行时代码：先匿名读取主清单，网络、状态、响应类型或清单校验失败才尝试备用。总预算 12 秒，主源最多等待 6 秒。有效但无安装包不触发切换；双源失败明确提示网络问题，不展示旧版本。每个安装包的默认下载域名跟随命中的清单，旁边的备用下载使用另一域名，同一 R2 对象键、文件大小及 SHA-256 不变。
+官网和历史 `/pages/` 下载页共用运行时代码：按当前页面语言匿名读取首选清单。`zh-cn`（含无语言前缀的默认页）优先使用 `downloads.jqknono.com`，其余五种语言优先使用 `downloads.nullprivate.com`，网络、状态、响应类型或清单校验失败才尝试备用。总预算 12 秒，主源最多等待 6 秒。有效但无安装包不触发切换；双源失败明确提示网络问题，不展示旧版本。每个安装包的默认下载域名跟随命中的清单，旁边的备用下载使用另一域名，两个存储中的对象键、文件大小及 SHA-256 一致。清单保留原始 R2 绝对地址，网页校验后按实际命中的清单域名生成下载链接。
 
 预渲染只生成平台名称、锚点与加载状态。`test/fixtures/release-snapshot.json` 仅供离线契约检查与测试，不复制到交付目录，不作为线上数据或故障回退。官网旧 `/releases/stable.json` 与 `/pages/releases/stable.json` 均不再交付，也不重定向；使用旧清单地址的客户端需到官网手动更新。
 
@@ -232,7 +232,7 @@ Android 额外提供固定的 `applicationId: org.picpoet.app.android` 与 `minS
 
 Android 当前已验证产物为 `arm64-v8a` / `apk`，仅在完整引擎及安装验收通过后声明其他 ABI。其余平台按最终构建填写实际架构；iOS 支持 `ipa`，HarmonyOS 支持 `hap` / `app`，Linux 支持 `tar.gz` / `AppImage` / `deb` / `rpm` / `zip`，macOS 支持 `dmg` / `pkg` / `zip`，Windows 支持 `exe` / `msi` / `zip`。包格式受支持表示页面可分发该格式，不代表当前已经生成该产物。
 
-客户端发布流程先构建和验证安装包，再上传版本化对象。流水线使用客户端仓库的 `releases/<版本>.json` 生成正式版本化清单，由 CDN 回下载验证后条件更新 `stable.json`。网站不接收提交或部署通知；每次打开下载页都直接读取 R2。两个生产域名应匿名直接返回 `200 application/json` 与 `Cache-Control: no-store`。发布后用 `npm run releases:check:live` 校验两个下载域名的清单契约、一致性及对官网和历史父域的跨域许可。
+客户端发布流程先构建和验证安装包，再上传版本化对象。流水线使用客户端仓库的 `releases/<版本>.json` 生成正式版本化清单，由 CDN 回下载验证后条件更新 `stable.json`。网站不接收提交或部署通知；每次打开下载页都直接读取所选源的正式清单。两个生产域名应匿名直接返回 `200 application/json` 与 `Cache-Control: no-store`。发布后用 `npm run releases:check:live` 校验两个下载域名的清单契约、一致性及对官网和历史父域的跨域许可。
 
 新版 Android 正式构建从客户端 `android/packaging/release-config.json` 注入主备清单地址。在客户端目录执行 `python3 android/packaging/init-signing.py` 完成本机交互式证书初始化并加密备份后，执行 `python3 android/packaging/build-release.py`；已有签名配置时复用原签名。Flutter 源版本声明为 `version: 0.1.4` 时，Android 系统必需的整数字段按 `主版本 × 1000000 + 次版本 × 1000 + 修订版本` 自动生成，结果为 `1004`；界面与下载路径显示 `0.1.4`。次版本和修订版本各小于 1000，生成值为正整数且不超过 2100000000。桌面清单的 `1004` 是发布排序值，区别于可执行文件自身的平台版本资源。
 
@@ -269,12 +269,12 @@ npm run public:sync
 
 官网 `picpoet.jqknono.com` **直接绑定 ESA Pages**，静态前端由 Pages 项目 `picpoet-website` 提供。全部后端能力归属 `picpoet-server`：
 
-- 静态页面、JS/CSS、字体和图片 → Pages；清单与安装包 → R2 主备下载域名，无需独立清单中继。
+- 静态页面、JS/CSS、字体和图片 → Pages；清单与安装包 → OSS 与 R2 下载域名，无需独立清单中继。
 - 浏览器直接请求 `https://picpoet-api.jqknono.com/web-api/*` → Go BFF；邀请链接使用 API 域名并跳回官网登录页。
 - `/v1/*` → 现有 Picpoet Server 核心 API，保持 App 契约。
 - 浏览器使用 `credentials: include`，Go 后端精确允许官网来源；Cookie 为 API host-only、HttpOnly、Secure、SameSite=Strict，不共享父域。切换后需重新登录一次。动态接口不缓存，不经 Pages 转发。
 
-下载页直读 R2 前，需在 ESA 响应头 `connect-src` 中保留原有 API 与两个下载域名；R2 对 `https://picpoet.jqknono.com` 和历史入口的来源 `https://jqknono.com` 允许匿名 GET/HEAD。用 `npm run releases:check:live` 验收（不依赖本地快照或默认离线构建）。部署新 `public/` 后独立验收官网及父域 `/pages/downloads`；再下线旧清单中继的精确路由与独立项目，确认两个旧清单路径均为 404。不修改官网 Pages 项目和 API 白名单。回滚静态页面应注意旧版本依赖已退役清单中继，不能只回滚 HTML。
+下载页直读双源清单前，需在 ESA 响应头 `connect-src` 中保留原有 API 与两个下载域名；OSS 与 R2 对 `https://picpoet.jqknono.com` 和历史入口的来源 `https://jqknono.com` 允许匿名 GET/HEAD。用 `npm run releases:check:live` 验收（不依赖本地快照或默认离线构建）。部署新 `public/` 后独立验收官网及父域 `/pages/downloads`；再下线旧清单中继的精确路由与独立项目，确认两个旧清单路径均为 404。不修改官网 Pages 项目和 API 白名单。回滚静态页面应注意旧版本依赖已退役清单中继，不能只回滚 HTML。
 
 Pages 默认将 `.html` 地址 307 到无后缀地址；前端兼容两种路径。2026-11-17 已完成 Go BFF 会话迁移及 API 直连验证，并将旧 OP 记录替换为 Pages 域名绑定。公网 CNAME 名称保持相同，但 ESA 关联已改为 compute/Pages，不再是集群源站池。具体版本与回滚以相邻 `ecs-manager` 的发布记录为准。
 
