@@ -1,0 +1,27 @@
+{
+  "privacy": {
+    "data": "Data, purposes and recipients",
+    "official": "Official creation uploads a compressed photo, available original filename, photo time and settings. Our AI provider receives the photo and prompt to generate the work. Android removes EXIF and GPS, but the image and name may reveal personal information.",
+    "custom": "Your custom endpoint receives the API key, photo and prompt directly. Listing models also sends the key. Its retention and pricing terms apply. Desktop clients may send originals with metadata.",
+    "account": "Account services use email or phone, verification codes, password credentials, guest or account IDs, referrals, preferences and sessions for login, recovery and sync. SMS or email providers deliver codes. Servers process IP addresses and request logs to prevent abuse.",
+    "billing": "Google Play handles Play purchases. The mainland version and website use Alipay. We use orders, products, transaction IDs, purchase tokens and usage records for verification, renewal, recovery and refunds. Play tokens are stored encrypted.",
+    "report": "Report inappropriate AI output from the work. Reviewers use submitted text, reason and source to improve filters. We use the email and details in requests for verification, replies and processing. We clear submissions when cases close.",
+    "storage": "Security and retention",
+    "retention": "Official services use HTTPS and access controls. Job details are kept for 7 days by default. With account history enabled, compressed photos and works are kept for up to 90 days. You can delete them earlier. Account and entitlement records support the service until deletion.",
+    "device": "History, settings and credentials are stored locally. Protect your device, keys and guest recovery code. Preview shared images for photos, timestamps and invitation QR codes.",
+    "erase": "Apply in the Android app under Settings → About or use this form without installing or signing in. After manual verification, we delete your {brand} account or guest profile, cloud photos, works, settings and linked data. Unused credits expire. Deletion covers PicPoet and linked guests. The shared login for other products, separate guest profiles and device files remain.",
+    "keep": "We retain essential transaction, audit and fraud records for legal or dispute-resolution periods. Deletion does not cancel subscriptions. Turn off renewal separately.",
+    "cancel": "Manage Google Play subscriptions",
+    "contact": "Privacy inquiries",
+    "rights": "For access, corrections, deletion or status updates, use the form or email",
+    "email": "Reply email",
+    "accountHint": "Identify the account to delete by email, phone or guest ID",
+    "question": "Question or reference number",
+    "safety": "Keep passwords, verification codes, keys and recovery codes private.",
+    "confirm": "I request deletion of this account and its data and agree to email verification.",
+    "consent": "Use these details to handle my inquiry.",
+    "submit": "Request deletion",
+    "send": "Send inquiry",
+    "received": "Received. Save this reference number."
+  }
+}

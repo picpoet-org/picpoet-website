@@ -135,7 +135,8 @@
     "privacy": "Privacy & Data",
     "language": "Interface Language",
     "menu": "Menu & Language",
-    "close": "Collapse Menu"
+    "close": "Collapse Menu",
+    "deletion": "Delete your {brand} account and data"
   },
   "common": {
     "tagline": "Giving Photos Poetry to Read",

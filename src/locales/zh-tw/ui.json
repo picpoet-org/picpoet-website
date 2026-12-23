@@ -135,7 +135,8 @@
     "privacy": "隱私與資料",
     "language": "介面語言",
     "menu": "選單",
-    "close": "收起選單"
+    "close": "收起選單",
+    "deletion": "刪除 {brand} 帳號與資料"
   },
   "common": {
     "tagline": "讓相片有詩可讀",

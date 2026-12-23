@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const pages = ['index.html', 'docs.html', 'pricing.html', 'downloads.html', 'create.html', 'works.html', 'account.html', 'login.html'];
+const pages = ['index.html', 'privacy.html', 'docs.html', 'pricing.html', 'downloads.html', 'create.html', 'works.html', 'account.html', 'login.html'];
 const readPage = (name) => readFile(new URL(`../public/${name}`, import.meta.url), 'utf8');
 
 test('官网导航统一通向使用说明、定价和下载，页内链接均有对应内容', async () => {
@@ -28,7 +28,7 @@ test('首页以诗意叙事引导下载，并保留费用、隐私与真实使�
   assert.match(home, /让 图赋 为照片写下诗句/);
   assert.match(home, /class="landscape-boat"/);
   assert.doesNotMatch(home, /非实际生成作品|诗意示例/);
-  assert.match(home, /href="\/docs.html#privacy">隐私与数据/);
+  assert.match(home, /href="\/privacy.html">隐私与数据/);
   assert.match(home, /href="\/pricing.html">费用说明/);
   assert.match(docs, /网站在线创作/);
   assert.match(docs, /客户端 App/);
@@ -45,4 +45,14 @@ test('首页首屏与页尾的下载按钮旁都有在线体验入口', async ()
     assert.match(content, /href="\/downloads.html"/);
     assert.match(content, /href="\/create.html">在线体验<\/a>/);
   }
+});
+
+test('公开隐私政策提供人工核验删除、隐私咨询及订阅管理入口', async () => {
+  const html = await readPage('privacy.html');
+  assert.match(html, /隐私政策 · 图赋/);
+  assert.match(html, /mailto:lc@jqknono.com/);
+  assert.match(html, /id="delete"[^]*?人工核实[^]*?提交删除申请/);
+  assert.match(html, /id="contact"[^]*?提交咨询/);
+  assert.match(html, /play.google.com\/store\/account\/subscriptions/);
+  assert.match(await readPage('account.html'), /href="\/privacy.html#delete"/);
 });

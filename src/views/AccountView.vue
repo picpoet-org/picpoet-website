@@ -93,6 +93,7 @@ const {
   <main id="main" class="shell" tabindex="-1">
     <section class="create-intro account-intro">
       <h1>{{ t('account.title') }}</h1>
+      <a class="text-link" :href="href('privacy.html#delete')">{{ t('nav.deletion') }}</a>
       <a class="button primary" :href="href('create.html')">{{ t('account.create') }}</a>
     </section>
     <SessionGate :session="session" />

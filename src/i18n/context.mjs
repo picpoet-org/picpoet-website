@@ -9,7 +9,17 @@ export const locales = Object.freeze([
   { id: 'ko-kr', tag: 'ko-KR', label: '한국어' },
   { id: 'ja-jp', tag: 'ja-JP', label: '日本語' },
 ]);
-export const pages = ['index', 'docs', 'pricing', 'downloads', 'create', 'works', 'account', 'login'];
+export const pages = [
+  'index',
+  'docs',
+  'privacy',
+  'pricing',
+  'downloads',
+  'create',
+  'works',
+  'account',
+  'login',
+];
 export const localePattern = locales.map(({ id }) => id).join('|');
 export const sitePath = new RegExp(
   `^(?:/pages)?(?:/(?:${localePattern}))?/(?:(?:${pages.join('|')})(?:\\.html)?)?$`,
@@ -19,7 +29,7 @@ export const sitePath = new RegExp(
 export function pageModules(page, locale) {
   const view = `${page[0].toUpperCase()}${page.slice(1)}View.vue`;
   const dictionaries = ['ui', 'metadata'];
-  if (['index', 'docs', 'pricing', 'downloads'].includes(page)) dictionaries.push(page);
+  if (['index', 'docs', 'privacy', 'pricing', 'downloads'].includes(page)) dictionaries.push(page);
   if (page === 'docs') dictionaries.push('downloads');
   if (['create', 'works', 'account'].includes(page)) dictionaries.push('preferences');
   return [`src/views/${view}`, ...dictionaries.map((name) => `src/locales/${locale}/${name}.json`)];

@@ -135,7 +135,8 @@
     "privacy": "개인정보 및 데이터",
     "language": "인터페이스 언어",
     "menu": "메뉴 및 언어",
-    "close": "메뉴 접기"
+    "close": "메뉴 접기",
+    "deletion": "{brand} 계정 및 데이터 삭제"
   },
   "common": {
     "tagline": "사진에 읽을 수 있는 시를 더하다",

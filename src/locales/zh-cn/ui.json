@@ -135,7 +135,8 @@
     "privacy": "隐私与数据",
     "language": "界面语言",
     "menu": "菜单",
-    "close": "收起菜单"
+    "close": "收起菜单",
+    "deletion": "删除 {brand} 账号与数据"
   },
   "common": {
     "tagline": "让照片有诗可读",

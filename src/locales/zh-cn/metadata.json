@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "定价 · {brand}",
-      "description": "{brand} 客户端免费，无订阅。在线创作使用账户次数，可在个人中心查看当前套餐。客户端自选云端模型按服务商规则计费，本地模型需自行承担运行成本。"
+      "description": "{brand} 可免费下载。Google Play 版可选单次购买次数包或月订阅，订阅每个账单月最多创作 100 次，未用额度到期清零。"
     },
     "downloads": {
       "title": "下载与发布状态 · {brand}",
@@ -31,6 +31,10 @@
     "login": {
       "title": "欢迎来到{brand} · {brand}",
       "description": "使用邮箱或手机号注册、登录，继续你的创作。"
+    },
+    "privacy": {
+      "title": "隐私政策 · {brand} / PicPoet",
+      "description": "{brand} 为照片生成诗词。本政策说明网站和应用如何处理数据。隐私问题请联系下方邮箱。"
     }
   },
   "errors": {

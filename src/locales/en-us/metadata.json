@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "Pricing · {brand}",
-      "description": "The {brand} app is free with no subscription. Creating on the web uses account credits; see current packages on your account page. Cloud model pricing and local running costs are separate."
+      "description": "Download {brand} for free. Google Play offers one-time packs or a monthly subscription with up to 100 creations per billing month. Unused monthly allowance expires."
     },
     "downloads": {
       "title": "下载与发布状态 · {brand}",
@@ -31,6 +31,10 @@
     "login": {
       "title": "欢迎来到{brand} · {brand}",
       "description": "Register or log in with your email or phone number to continue your creation."
+    },
+    "privacy": {
+      "title": "Privacy Policy · {brand}",
+      "description": "{brand} creates poetry from photos. This policy covers the website and app. Use the email below for privacy questions."
     }
   },
   "errors": {

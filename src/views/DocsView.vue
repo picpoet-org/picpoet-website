@@ -196,6 +196,7 @@ const { t, href, asset } = useSite();
           <p>{{ t('content.docs.t097') }}</p>
         </section>
         <section id="privacy">
+          <a class="text-link" :href="href('privacy.html')">{{ t('nav.privacy') }}</a>
           <h2>{{ t('content.docs.t098') }}</h2>
           <p>{{ t('content.docs.t099') }}</p>
           <dl class="definition-list">

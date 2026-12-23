@@ -135,7 +135,8 @@
     "privacy": "プライバシーとデータ",
     "language": "表示言語",
     "menu": "メニューと言語",
-    "close": "メニューを閉じる"
+    "close": "メニューを閉じる",
+    "deletion": "{brand} アカウントとデータの削除"
   },
   "common": {
     "tagline": "写真に、読める詩を。",

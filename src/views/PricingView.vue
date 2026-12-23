@@ -51,7 +51,7 @@ const { t, href } = useSite();
           <div class="notice">
             <h3>{{ t('content.pricing.t028') }}</h3>
             <p>{{ t('content.pricing.t029') }}</p>
-            <a class="text-link" :href="href('docs.html#privacy')"
+            <a class="text-link" :href="href('privacy.html')"
               >{{ t('content.pricing.t030') }}<span aria-hidden="true">→</span></a
             >
           </div>

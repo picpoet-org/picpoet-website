@@ -9,7 +9,7 @@ const { t, href, brand } = useSite();
       <a :href="href('docs.html')">{{ t('nav.docs') }}</a><a :href="href('pricing.html')">{{
         t('nav.pricing')
       }}</a
-      ><a :href="href('docs.html#privacy')">{{ t('nav.privacy') }}</a>
+      ><a :href="href('privacy.html')">{{ t('nav.privacy') }}</a>
     </nav>
   </footer>
 </template>

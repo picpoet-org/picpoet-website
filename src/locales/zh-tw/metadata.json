@@ -10,7 +10,7 @@
     },
     "pricing": {
       "title": "定價 · {brand}",
-      "description": "{brand} 用戶端免費，無須訂閱。線上創作使用帳號次數，可在個人中心查看目前的方案。自選雲端模型依服務商規則計費，本機模型的運作成本由使用者負擔。"
+      "description": "{brand} 可免費下載。Google Play 版可選次數包或月訂閱，訂閱每個帳單月最多創作 100 次，未用額度到期歸零。"
     },
     "downloads": {
       "title": "下載與發布狀態 · {brand}",
@@ -31,6 +31,10 @@
     "login": {
       "title": "歡迎來到{brand} · {brand}",
       "description": "使用信箱或手機號碼註冊、登入，繼續你的創作。"
+    },
+    "privacy": {
+      "title": "隱私權政策 · {brand}",
+      "description": "{brand} 為照片生成詩詞。本政策說明網站與應用程式如何處理資料。隱私問題請聯絡下方信箱。"
     }
   },
   "errors": {
