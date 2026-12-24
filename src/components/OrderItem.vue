@@ -6,11 +6,14 @@ import PaymentQR from './PaymentQR.vue';
 const props = defineProps({ order: Object, label: String, busy: Boolean, feedback: String });
 defineEmits(['payment']);
 const { t, time, money } = useSite();
+const isCustomModel = computed(
+  () => props.order.kind === 'custom_model' || props.order.delivery?.customModelUnlocked === true,
+);
 const delivered = computed(
   () =>
     props.order.status === 'paid' &&
     props.order.delivery?.mode === 'auto_redeem' &&
-    props.order.delivery.creditsGranted > 0,
+    (props.order.delivery.creditsGranted > 0 || props.order.delivery.customModelUnlocked === true),
 );
 const payment = computed(() => {
   try {
@@ -26,7 +29,9 @@ const payment = computed(() => {
 <template>
   <article class="order-item" :data-order-id="order.id">
     <div class="order-info">
-      <h3>{{ t('common.credits', { count: order.credits ?? '—' }) }}</h3>
+      <h3>
+        {{ isCustomModel ? t('account.customModelTitle') : t('common.credits', { count: order.credits ?? '—' }) }}
+      </h3>
       <span class="order-status" role="status" :data-state="delivered ? 'delivered' : 'pending'">{{
         label
       }}</span>

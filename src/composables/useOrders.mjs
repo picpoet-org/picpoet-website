@@ -18,15 +18,23 @@ export function useOrders(session) {
     orders.value.slice(page.value * pageSize, (page.value + 1) * pageSize),
   );
   const totalPages = computed(() => Math.ceil(orders.value.length / pageSize));
-  function orderLabel(order) {
-    return order.status === 'paid' &&
+  function isDelivered(order) {
+    return (
+      order.status === 'paid' &&
       order.delivery?.mode === 'auto_redeem' &&
-      order.delivery.creditsGranted > 0
-      ? t('account.delivered', { count: order.delivery.creditsGranted })
-      : t(
-          { pending: 'account.pending', paid: 'account.paid', closed: 'account.closed' }[order.status] ||
-            'account.unknown',
-        );
+      (order.delivery.creditsGranted > 0 || order.delivery.customModelUnlocked === true)
+    );
+  }
+  function orderLabel(order) {
+    if (isDelivered(order)) {
+      return order.kind === 'custom_model' || order.delivery?.customModelUnlocked === true
+        ? t('account.customModelDelivered')
+        : t('account.delivered', { count: order.delivery.creditsGranted });
+    }
+    return t(
+      { pending: 'account.pending', paid: 'account.paid', closed: 'account.closed' }[order.status] ||
+        'account.unknown',
+    );
   }
   function valid(order) {
     if (!UUID.test(order?.id)) throw failure('account.invalidOrder');
@@ -34,9 +42,7 @@ export function useOrders(session) {
   }
   function eligible(order) {
     return (
-      (order.status === 'pending' ||
-        (order.status === 'paid' &&
-          !(order.delivery?.mode === 'auto_redeem' && order.delivery.creditsGranted > 0))) &&
+      (order.status === 'pending' || (order.status === 'paid' && !isDelivered(order))) &&
       Date.parse(order.createdAt) + 600_000 > Date.now() &&
       (attempts.get(order.id) || 0) < 120
     );
@@ -72,16 +78,18 @@ export function useOrders(session) {
     return action('plans', status, async (ticket) => {
       plans.value = [];
       status.value = t('account.plansLoading');
-      const data = await request(ticket, '/plans');
+      const data = await request(ticket, '/plans?kind=all');
       if (
         !Array.isArray(data) ||
-        !data.every(
-          (item) =>
-            UUID.test(item.id) &&
-            typeof item.title === 'string' &&
+        !data.every((item) => {
+          const kind = item.kind ?? 'credits';
+          const validKind = kind === 'credits' || kind === 'custom_model';
+          const validCredits =
             Number.isSafeInteger(item.credits) &&
-            item.credits > 0,
-        )
+            ((kind === 'credits' && item.credits > 0) ||
+              (kind === 'custom_model' && item.credits === 0));
+          return UUID.test(item.id) && typeof item.title === 'string' && validKind && validCredits;
+        })
       )
         throw failure('account.invalidPlans');
       data.forEach((item) => money(item.priceMinor, item.currency));
@@ -119,6 +127,7 @@ export function useOrders(session) {
   }
   function buy(plan) {
     if (!verified.value || pendingOrder.value || busy.has('orders')) return;
+    if (plan.kind === 'custom_model' && session.customModelUnlocked.value) return;
     pendingOrder.value = orderAttempt(plan.id, defaultPayMethod(matchMedia('(max-width: 700px)').matches));
     return action('orders', status, submit);
   }

@@ -75,6 +75,7 @@ export function provideSession() {
     const value = balance.value?.referral?.totalGrantedCredits;
     return Number.isSafeInteger(value) && value >= 0 ? value : null;
   });
+  const customModelUnlocked = computed(() => balance.value?.customModelUnlocked === true);
   const resets = new Set();
   const error = (value) => {
     if (value?.status === 423) return t('phoneAuth.locked');
@@ -291,6 +292,7 @@ export function provideSession() {
     periodGrantNote,
     invitationURL,
     grantedCredits,
+    customModelUnlocked,
     ensureInvitationURL,
     status,
     balanceStatus,
