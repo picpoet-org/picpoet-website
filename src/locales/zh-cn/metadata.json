@@ -84,7 +84,7 @@
   },
   "release": {
     "android": {
-      "system": "Android 8.0+；保存相册副本需 Android 10+",
+      "system": "Android 10+",
       "notes": [
         "首个正式 Android 版本：支持照片诗词创作、照片信息与元数据保存。",
         "支持本机历史、PNG 分享图和多语言界面。",

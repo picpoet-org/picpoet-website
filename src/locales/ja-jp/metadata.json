@@ -84,7 +84,7 @@
   },
   "release": {
     "android": {
-      "system": "Android 8.0 以上。ギャラリーへのコピー保存には Android 10 以上が必要",
+      "system": "Android 10 以上",
       "notes": [
         "初の正式版 Android 版：写真詩作成、写真情報とメタデータの保存をサポート。",
         "ローカル履歴、PNG シェア画像、多言語インターフェースをサポート。",

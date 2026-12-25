@@ -11,7 +11,7 @@
       "t008": "Refresh release information",
       "t009": "Please enable JavaScript and refresh the page to load release information. You can still read the platform notes below and",
       "t010": "usage instructions",
-      "t011": "Android 8.0 and later. Saving a copy to the system gallery requires Android 10 or later; overwriting the original image also requires Android 10 or later and is subject to source and system authorization restrictions.",
+      "t011": "Android 10 and later. Supports saving a copy to the system gallery without broad storage permissions; overwriting the original image is subject to source and system authorization restrictions.",
       "t012": "Please enable JavaScript and load release information to view available installation packages.",
       "t013": "The minimum iOS version and device requirements are subject to the actual iOS release package notes.",
       "t014": "Please enable JavaScript and load release information to view available installation packages.",

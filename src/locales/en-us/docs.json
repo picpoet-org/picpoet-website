@@ -59,7 +59,7 @@
       "t055": "View download and release status",
       "t056": "Installation and platforms",
       "t057": "Select the installation package suitable for your device on the download page and check system requirements. Platforms not yet released will be clearly marked.",
-      "t058": "The Android client requires Android 8.0 or higher; saving copies to the system album requires Android 10 or higher. System versions, architectures, and installation methods for iOS, HarmonyOS, Linux, macOS, and Windows are subject to their respective release notes.",
+      "t058": "The Android client requires Android 10 or higher. System versions, architectures, and installation methods for iOS, HarmonyOS, Linux, macOS, and Windows are subject to their respective release notes.",
       "t059": "View Android release status",
       "t060": "Select generation method",
       "t061": "The client supports two generation methods; choose based on the actual entry in the settings:",
