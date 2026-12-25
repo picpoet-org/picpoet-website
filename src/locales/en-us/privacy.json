@@ -9,7 +9,7 @@
     "storage": "Security and retention",
     "retention": "Official services use HTTPS and access controls. Job details are kept for 7 days by default. With account history enabled, compressed photos and works are kept for up to 90 days. You can delete them earlier. Account and entitlement records support the service until deletion.",
     "device": "History, settings and credentials are stored locally. Protect your device, keys and guest recovery code. Preview shared images for photos, timestamps and invitation QR codes.",
-    "erase": "Apply in the Android app under Settings → About or use this form without installing or signing in. After manual verification, we delete your {brand} account or guest profile, cloud photos, works, settings and linked data. Unused credits expire. Deletion covers PicPoet and linked guests. The shared login for other products, separate guest profiles and device files remain.",
+    "erase": "Apply in the Android app under Settings → About or use this form without installing or signing in. After manual verification (typically within 7 business days, and no more than 30 days), we delete your {brand} account or guest profile, cloud photos, works, settings, and linked data. Unused credits expire. Deletion covers PicPoet and linked guests; if this login is not used for other products, your email, phone number, and login credentials are also deleted. Shared logins used for other products, separate guest profiles, and device files remain.",
     "keep": "We retain essential transaction, audit and fraud records for legal or dispute-resolution periods. Deletion does not cancel subscriptions. Turn off renewal separately.",
     "cancel": "Manage Google Play subscriptions",
     "contact": "Privacy inquiries",
