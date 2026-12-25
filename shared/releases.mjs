@@ -4,6 +4,8 @@ import deployment from '../deployment.json' with { type: 'json' };
 export const platformNames = { android: 'Android', ios: 'iOS', ohos: 'HarmonyOS', linux: 'Linux', macos: 'macOS', windows: 'Windows' };
 export const platformIds = Object.keys(platformNames);
 export const manifestUrls = [deployment.manifestUrl, deployment.fallbackManifestUrl];
+const outsideMainlandOrigin = new URL(deployment.manifestUrl).origin;
+const mainlandOrigin = new URL(deployment.fallbackManifestUrl).origin;
 const formats = {
   android: ['apk'], ios: ['ipa'], ohos: ['hap', 'app'], linux: ['tar.gz', 'AppImage', 'deb', 'rpm', 'zip'],
   macos: ['dmg', 'pkg', 'zip'], windows: ['exe', 'msi', 'zip'],
@@ -108,9 +110,9 @@ export async function loadManifest(url, { fetchImpl = fetch, signal } = {}) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
   return validatePublishedManifest(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
 }
-// 总预算 12 秒；主域名最多占一半，超时或契约无效后仍有机会从备用域名读取。
+// 总预算 12 秒；首选清单最多占一半，超时、被拒或契约无效后仍可从另一来源读取。
 export async function loadDownloadPlatforms({ locale, fetchImpl = fetch, signal, timeoutMs = 12000 } = {}) {
-  // 简体中文优先使用 OSS，其他语言优先使用 R2。清单和安装包共用同一来源。
+  // 简体中文优先读取中国大陆源（OSS），其余语言优先读取非大陆地区源（R2）；安装包始终按地区固定生成双地址。
   const sources = locale === 'zh-cn' ? [...manifestUrls].reverse() : manifestUrls;
   const deadline = Date.now() + timeoutMs;
   for (const [index, url] of sources.entries()) {
@@ -121,12 +123,17 @@ export async function loadDownloadPlatforms({ locale, fetchImpl = fetch, signal,
     const timer = setTimeout(abort, index === 0 ? timeoutMs / 2 : Math.max(0, deadline - Date.now()));
     try {
       const { platforms } = await loadManifest(url, { fetchImpl, signal: attempt.signal });
-      const origin = new URL(url).origin;
-      const alternate = new URL(sources[1 - index]).origin;
-      return platforms.map((platform) => ({ ...platform, artifacts: platform.artifacts.map((artifact) => {
-        const { pathname } = new URL(artifact.url);
-        return { ...artifact, url: origin + pathname, alternateUrl: alternate + pathname };
-      }) }));
+      return platforms.map((platform) => ({
+        ...platform,
+        artifacts: platform.artifacts.map((artifact) => {
+          const { pathname } = new URL(artifact.url);
+          return {
+            ...artifact,
+            mainlandUrl: mainlandOrigin + pathname,
+            outsideMainlandUrl: outsideMainlandOrigin + pathname,
+          };
+        }),
+      }));
     } catch (error) {
       if (signal?.aborted || index === sources.length - 1) throw error;
     } finally {

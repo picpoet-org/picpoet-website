@@ -357,14 +357,15 @@
     "unpublished": "上架中",
     "recommended": "当前设备",
     "releaseDetails": "更新说明",
-    "alternateDownload": "备用下载 · {arch}",
-    "downloadCompact": "下载 · {arch}",
+    "downloadMainland": "中国大陆下载",
+    "downloadOutsideMainland": "非大陆地区下载",
     "unavailable": "暂时无法读取发布信息，请稍后刷新。",
     "failed": "发布信息加载未完成，请检查网络后刷新页面。",
     "version": "版本 {version}",
     "published": "发布于 {date}",
     "download": "下载 {platform} · {arch}",
-    "downloadLabel": "下载 {platform} {version} {arch} {format} 安装包",
+    "downloadMainlandLabel": "从中国大陆地址下载 {platform} {version} {arch} {format} 安装包",
+    "downloadOutsideMainlandLabel": "从非大陆地区地址下载 {platform} {version} {arch} {format} 安装包",
     "cdn": "外部 CDN 下载",
     "checksum": "查看 SHA-256 校验值"
   }

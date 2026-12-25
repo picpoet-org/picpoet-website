@@ -126,13 +126,13 @@ figcaption { border-top: 1px solid var(--pp-color-line); padding-top: 14px; colo
 .release-notes { padding-inline-start: 1.25em; color: var(--text-secondary); font-size: .9375rem; margin: 0; }
 .release-notes li + li { margin-top: var(--pp-space-2); }
 .artifact-list { display: grid; gap: var(--pp-space-6); }
-.artifact { display: grid; gap: var(--pp-space-2); }
+.artifact { display: grid; gap: var(--pp-space-3); }
 .artifact + .artifact { border-top: 1px solid var(--pp-color-line); padding-top: var(--pp-space-6); }
-.artifact .button { justify-self: start; min-inline-size: min(100%, 14rem); border-radius: var(--pp-radius-2); }
+.artifact-downloads { display: grid; gap: var(--pp-space-2); }
+.artifact .button { inline-size: 100%; padding-inline: 16px; border-radius: var(--pp-radius-2); }
 .artifact .button:hover { text-decoration: none; }
 .artifact-meta { font-size: .875rem; margin: 0; }
-.artifact-secondary { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--pp-space-5); }
-.artifact-secondary > * { min-width: 0; }
+.artifact-meta strong { color: var(--pp-color-ink); font-weight: 650; }
 .artifact details { font-size: .875rem; }
 .artifact summary { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
 .checksum { display: block; flex-basis: 100%; padding: var(--pp-space-3); margin-top: var(--pp-space-2); background: var(--pp-color-panel); border-radius: var(--pp-radius-1); font: .8125rem/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }

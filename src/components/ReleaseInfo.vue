@@ -5,7 +5,7 @@ import { downloadsKey } from '../composables/useDownloads.mjs';
 import { releaseCopy } from '../../shared/releases.mjs';
 import { release as sourceRelease } from '../locales/zh-cn/metadata.json?source-release';
 const props = defineProps({ platformId: String });
-const { t, language, messages } = useSite();
+const { t, locale, language, messages } = useSite();
 const { platforms, failed } = inject(downloadsKey);
 const platform = computed(() => platforms.value.find((item) => item.id === props.platformId));
 const copy = computed(() =>
@@ -13,6 +13,21 @@ const copy = computed(() =>
 );
 const size = (value) =>
   `${new Intl.NumberFormat(language.tag, { maximumFractionDigits: 1 }).format(value / 1024 / 1024)} MiB`;
+const regionLinks = (artifact) => {
+  const mainland = {
+    region: 'mainland',
+    url: artifact.mainlandUrl,
+    textKey: 'downloads.downloadMainland',
+    labelKey: 'downloads.downloadMainlandLabel',
+  };
+  const outsideMainland = {
+    region: 'outside-mainland',
+    url: artifact.outsideMainlandUrl,
+    textKey: 'downloads.downloadOutsideMainland',
+    labelKey: 'downloads.downloadOutsideMainlandLabel',
+  };
+  return locale === 'zh-cn' ? [mainland, outsideMainland] : [outsideMainland, mainland];
+};
 </script>
 <template>
   <div data-release-content>
@@ -26,29 +41,32 @@ const size = (value) =>
       </div>
       <div class="artifact-list">
         <div v-for="artifact in platform.artifacts" :key="artifact.url" class="artifact">
-          <a
-            class="button primary"
-            :href="artifact.url"
-            :aria-label="
-              t('downloads.downloadLabel', {
-                platform: platform.name,
-                version: platform.versionName,
-                arch: artifact.arch,
-                format: artifact.format,
-              })
-            "
-            >{{ t('downloads.downloadCompact', { arch: artifact.arch }) }}</a
-          >
-          <p class="artifact-meta">{{ artifact.format }} · {{ size(artifact.sizeBytes) }}</p>
-          <div class="artifact-secondary">
-            <a class="text-link" :href="artifact.alternateUrl">{{
-              t('downloads.alternateDownload', { arch: artifact.arch })
-            }}</a>
-            <details>
-              <summary>{{ t('downloads.checksum') }}</summary>
-              <code class="checksum">{{ artifact.sha256 }}</code>
-            </details>
+          <p class="artifact-meta">
+            <strong>{{ artifact.arch }}</strong> · {{ artifact.format }} · {{ size(artifact.sizeBytes) }}
+          </p>
+          <div class="artifact-downloads">
+            <a
+              v-for="(entry, index) in regionLinks(artifact)"
+              :key="entry.region"
+              class="button"
+              :class="index === 0 ? 'primary' : 'secondary'"
+              :data-download-region="entry.region"
+              :href="entry.url"
+              :aria-label="
+                t(entry.labelKey, {
+                  platform: platform.name,
+                  version: platform.versionName,
+                  arch: artifact.arch,
+                  format: artifact.format,
+                })
+              "
+              >{{ t(entry.textKey) }}</a
+            >
           </div>
+          <details>
+            <summary>{{ t('downloads.checksum') }}</summary>
+            <code class="checksum">{{ artifact.sha256 }}</code>
+          </details>
         </div>
       </div>
       <details class="release-details">

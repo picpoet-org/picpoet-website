@@ -70,8 +70,10 @@ test('发布清单经 HTTP 读取后提供六个平台的版本和直链', async
   }
 });
 
-test('六种网页语言按站点语言读取更新清单并生成双源安装包链接', async () => {
+test('六种网页语言按站点语言读取更新清单并固定映射中国大陆与非大陆地区下载地址', async () => {
   const manifest = publishedManifest();
+  const mainlandOrigin = new URL(deployment.fallbackManifestUrl).origin;
+  const outsideMainlandOrigin = new URL(deployment.manifestUrl).origin;
   for (const { id: locale } of locales) {
     const [primary, secondary] = locale === 'zh-cn'
       ? [deployment.fallbackManifestUrl, deployment.manifestUrl]
@@ -84,8 +86,21 @@ test('六种网页语言按站点语言读取更新清单并生成双源安装�
     assert.deepEqual(requests, [primary]);
     for (const [index, platform] of platforms.entries()) {
       const { pathname } = new URL(manifest.platforms[index].artifacts[0].url);
-      assert.equal(platform.artifacts[0].url, new URL(primary).origin + pathname);
-      assert.equal(platform.artifacts[0].alternateUrl, new URL(secondary).origin + pathname);
+      assert.equal(platform.artifacts[0].mainlandUrl, mainlandOrigin + pathname);
+      assert.equal(platform.artifacts[0].outsideMainlandUrl, outsideMainlandOrigin + pathname);
+      assert.equal('alternateUrl' in platform.artifacts[0], false);
+    }
+    const fallbackRequests = [];
+    const fallbackPlatforms = await loadDownloadPlatforms({ locale, fetchImpl: async (url) => {
+      fallbackRequests.push(url);
+      if (url === primary) return new Response('Forbidden', { status: 403 });
+      return Response.json(manifest);
+    } });
+    assert.deepEqual(fallbackRequests, [primary, secondary]);
+    for (const [index, platform] of fallbackPlatforms.entries()) {
+      const { pathname } = new URL(manifest.platforms[index].artifacts[0].url);
+      assert.equal(platform.artifacts[0].mainlandUrl, mainlandOrigin + pathname);
+      assert.equal(platform.artifacts[0].outsideMainlandUrl, outsideMainlandOrigin + pathname);
     }
   }
 });

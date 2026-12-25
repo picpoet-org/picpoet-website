@@ -357,14 +357,15 @@
     "unpublished": "公開準備中",
     "recommended": "この端末",
     "releaseDetails": "アップデート情報",
-    "alternateDownload": "別の配信元からダウンロード · {arch}",
-    "downloadCompact": "ダウンロード · {arch}",
+    "downloadMainland": "中国本土向けダウンロード",
+    "downloadOutsideMainland": "中国本土以外向けダウンロード",
     "unavailable": "リリース情報を一時的に読み込めません。しばらくしてから更新してください。",
     "failed": "リリース情報の読み込みが完了しませんでした。ネットワークを確認してページを更新してください。",
     "version": "バージョン {version}",
     "published": "{date} に公開",
     "download": "{platform} · {arch} をダウンロード",
-    "downloadLabel": "{platform} {version} {arch} {format} インストールパッケージをダウンロード",
+    "downloadMainlandLabel": "{platform} {version} {arch} {format} インストールパッケージをダウンロード（中国本土）",
+    "downloadOutsideMainlandLabel": "{platform} {version} {arch} {format} インストールパッケージをダウンロード（中国本土以外）",
     "cdn": "外部CDNからダウンロード",
     "checksum": "SHA-256 チェックサムを表示"
   }

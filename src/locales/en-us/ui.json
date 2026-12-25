@@ -357,14 +357,15 @@
     "unpublished": "Available Soon",
     "recommended": "This Device",
     "releaseDetails": "Release Notes",
-    "alternateDownload": "Alternate download · {arch}",
-    "downloadCompact": "Download · {arch}",
+    "downloadMainland": "Download (Mainland China)",
+    "downloadOutsideMainland": "Download (Outside Mainland China)",
     "unavailable": "Temporarily unable to read release information, please refresh later.",
     "failed": "Release info loading incomplete, please check your network and refresh the page.",
     "version": "Version {version}",
     "published": "Published on {date}",
     "download": "Download {platform} · {arch}",
-    "downloadLabel": "Download {platform} {version} {arch} {format} installer",
+    "downloadMainlandLabel": "Download {platform} {version} {arch} {format} installer (Mainland China)",
+    "downloadOutsideMainlandLabel": "Download {platform} {version} {arch} {format} installer (Outside Mainland China)",
     "cdn": "External CDN Download",
     "checksum": "View SHA-256 Checksum"
   }

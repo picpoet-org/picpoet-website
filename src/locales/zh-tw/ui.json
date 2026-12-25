@@ -357,14 +357,15 @@
     "unpublished": "上架中",
     "recommended": "目前裝置",
     "releaseDetails": "更新說明",
-    "alternateDownload": "備用下載 · {arch}",
-    "downloadCompact": "下載 · {arch}",
+    "downloadMainland": "中國大陸下載",
+    "downloadOutsideMainland": "非中國大陸地區下載",
     "unavailable": "暫時無法讀取發布資訊，請稍後重新整理。",
     "failed": "發布資訊載入未完成，請檢查網路後重新整理頁面。",
     "version": "版本 {version}",
     "published": "發布於 {date}",
     "download": "下載 {platform} · {arch}",
-    "downloadLabel": "下載 {platform} {version} {arch} {format} 安裝套件",
+    "downloadMainlandLabel": "從中國大陸位址下載 {platform} {version} {arch} {format} 安裝套件",
+    "downloadOutsideMainlandLabel": "從非中國大陸地區位址下載 {platform} {version} {arch} {format} 安裝套件",
     "cdn": "外部 CDN 下載",
     "checksum": "檢視 SHA-256 校驗值"
   }

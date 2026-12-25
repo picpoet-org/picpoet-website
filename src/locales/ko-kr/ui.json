@@ -357,14 +357,15 @@
     "unpublished": "출시 준비 중",
     "recommended": "현재 기기",
     "releaseDetails": "업데이트 내역",
-    "alternateDownload": "대체 다운로드 · {arch}",
-    "downloadCompact": "다운로드 · {arch}",
+    "downloadMainland": "중국 본토 다운로드",
+    "downloadOutsideMainland": "중국 본토 외 지역 다운로드",
     "unavailable": "일시적으로 배포 정보를 읽을 수 없습니다. 잠시 후 새로고침해 주세요.",
     "failed": "배포 정보를 불러오지 못했습니다. 네트워크를 확인한 후 페이지를 새로고침해 주세요.",
     "version": "버전 {version}",
     "published": "{date}에 배포됨",
     "download": "{platform} 다운로드 · {arch}",
-    "downloadLabel": "{platform} {version} {arch} {format} 설치 파일 다운로드",
+    "downloadMainlandLabel": "{platform} {version} {arch} {format} 설치 파일 다운로드 (중국 본토)",
+    "downloadOutsideMainlandLabel": "{platform} {version} {arch} {format} 설치 파일 다운로드 (중국 본토 외 지역)",
     "cdn": "외부 CDN 다운로드",
     "checksum": "SHA-256 체크섬 보기"
   }
