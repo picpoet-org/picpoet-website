@@ -50,7 +50,7 @@ test('首页首屏与页尾的下载按钮旁都有在线体验入口', async ()
 test('公开隐私政策提供人工核验删除、隐私咨询及订阅管理入口', async () => {
   const html = await readPage('privacy.html');
   assert.match(html, /隐私政策 · 图赋/);
-  assert.match(html, /mailto:lc@jqknono.com/);
+  assert.match(html, /mailto:service1@jqknono.com/);
   assert.match(html, /id="delete"[^]*?人工核实[^]*?提交删除申请/);
   assert.match(html, /id="contact"[^]*?提交咨询/);
   assert.match(html, /play.google.com\/store\/account\/subscriptions/);

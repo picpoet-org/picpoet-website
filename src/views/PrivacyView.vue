@@ -8,7 +8,7 @@ const { t } = useSite();
     <section class="page-header">
       <h1>{{ t('meta.privacy.title') }}</h1>
       <p class="lede">{{ t('meta.privacy.description') }}</p>
-      <a href="mailto:lc@jqknono.com">lc@jqknono.com</a>
+      <a href="mailto:service1@jqknono.com">service1@jqknono.com</a>
     </section>
     <div class="content-grid">
       <aside class="side-nav">
@@ -42,7 +42,7 @@ const { t } = useSite();
         </section>
         <section id="contact">
           <h2>{{ t('privacy.contact') }}</h2>
-          <p>{{ t('privacy.rights') }} <a href="mailto:lc@jqknono.com">lc@jqknono.com</a></p>
+          <p>{{ t('privacy.rights') }} <a href="mailto:service1@jqknono.com">service1@jqknono.com</a></p>
           <PrivacyRequest kind="privacy" />
         </section>
       </div>
