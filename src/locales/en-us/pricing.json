@@ -25,7 +25,7 @@
       "t022": "Website official generation",
       "t023": "To add credits, check the current packages on your account page. Packages marked as promotions show both the base credits and the total you’ll receive. That total already includes the offer.",
       "t024": "Client custom model",
-      "t025": "The Google Play unlock works only in the Google Play app. After reinstalling or switching devices, restore it with the Google Play account you paid with. No PicPoet sign-in is required. Most providers require an API key and charge separately for usage. Check their rates and your balance first.",
+      "t025": "Buy on Google Play while signed in to PicPoet to restore access on other platforms with the same PicPoet account. You can always restore with the Google Play account used for payment. Supply your own model endpoint, model name and API key. Providers bill separately for usage. Check their rates and your balance first.",
       "t026": "Client local model",
       "t027": "After purchasing the one-time custom model unlock, deploying a compatible local vision model service without calling paid cloud APIs incurs no cloud API fees; hardware, electricity, and maintenance costs remain yours.",
       "t028": "Free and privacy are two different things",
