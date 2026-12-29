@@ -32,6 +32,10 @@
       "title": "欢迎来到{brand} · {brand}",
       "description": "Register or log in with your email or phone number to continue your creation."
     },
+    "deletion": {
+      "title": "Delete your {brand} account and data",
+      "description": "Request deletion of your {brand} account and associated data without signing in or installing the app."
+    },
     "privacy": {
       "title": "Privacy Policy · {brand}",
       "description": "{brand} creates poetry from photos. This policy covers the website and app. Use the email below for privacy questions."

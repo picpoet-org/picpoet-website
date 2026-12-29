@@ -32,6 +32,10 @@
       "title": "欢迎来到{brand} · {brand}",
       "description": "使用邮箱或手机号注册、登录，继续你的创作。"
     },
+    "deletion": {
+      "title": "删除 {brand} 账号与数据",
+      "description": "无需登录或安装应用，即可申请删除 {brand} 账号及关联数据。"
+    },
     "privacy": {
       "title": "隐私政策 · {brand} / PicPoet",
       "description": "{brand} 为照片生成诗词。本政策说明网站和应用如何处理数据。隐私问题请联系下方邮箱。"

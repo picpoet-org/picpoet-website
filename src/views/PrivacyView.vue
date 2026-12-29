@@ -1,5 +1,6 @@
 <script setup>
 import { useSite } from '../i18n/context.mjs';
+import AccountDeletion from '../components/AccountDeletion.vue';
 import PrivacyRequest from '../components/PrivacyRequest.vue';
 const { t } = useSite();
 </script>
@@ -33,12 +34,7 @@ const { t } = useSite();
         </section>
         <section id="delete">
           <h2>{{ t('nav.deletion') }}</h2>
-          <p>{{ t('privacy.erase') }}</p>
-          <p>{{ t('privacy.keep') }}</p>
-          <a class="text-link" href="https://play.google.com/store/account/subscriptions">{{
-            t('privacy.cancel')
-          }}</a>
-          <PrivacyRequest kind="deletion" />
+          <AccountDeletion />
         </section>
         <section id="contact">
           <h2>{{ t('privacy.contact') }}</h2>

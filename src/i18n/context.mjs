@@ -13,6 +13,7 @@ export const pages = [
   'index',
   'docs',
   'privacy',
+  'deletion',
   'pricing',
   'downloads',
   'create',
@@ -30,6 +31,7 @@ export function pageModules(page, locale) {
   const view = `${page[0].toUpperCase()}${page.slice(1)}View.vue`;
   const dictionaries = ['ui', 'metadata'];
   if (['index', 'docs', 'privacy', 'pricing', 'downloads'].includes(page)) dictionaries.push(page);
+  if (page === 'deletion') dictionaries.push('privacy');
   if (page === 'docs') dictionaries.push('downloads');
   if (['create', 'works', 'account'].includes(page)) dictionaries.push('preferences');
   return [`src/views/${view}`, ...dictionaries.map((name) => `src/locales/${locale}/${name}.json`)];

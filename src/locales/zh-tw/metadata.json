@@ -32,6 +32,10 @@
       "title": "歡迎來到{brand} · {brand}",
       "description": "使用信箱或手機號碼註冊、登入，繼續你的創作。"
     },
+    "deletion": {
+      "title": "刪除 {brand} 帳號與資料",
+      "description": "無須登入或安裝應用程式，即可申請刪除 {brand} 帳號及相關資料。"
+    },
     "privacy": {
       "title": "隱私權政策 · {brand}",
       "description": "{brand} 為照片生成詩詞。本政策說明網站與應用程式如何處理資料。隱私問題請聯絡下方信箱。"

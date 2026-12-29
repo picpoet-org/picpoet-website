@@ -9,6 +9,7 @@ Vue 3 + Vite 纯前端网站，维护产品说明、下载与在线创作界面�
 | 用途 | 地址 |
 | --- | --- |
 | 官网 | `https://picpoet.jqknono.com` |
+| Google Play 账号删除申请 | [英文](https://picpoet.jqknono.com/en-us/deletion) · [简体中文](https://picpoet.jqknono.com/deletion) |
 | 非简体中文网页及 Android 首选清单 | `https://downloads.nullprivate.com/picpoet/release/stable.json` |
 | 简体中文网页首选清单（阿里云 OSS） | `https://downloads.jqknono.com/picpoet/release/stable.json` |
 
